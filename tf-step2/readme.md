@@ -213,6 +213,16 @@ L ...
 ```
 
 # count (반복의 수)
+- 같은 내용으로 n개 생성 > 기존 tf 활용 테스트
+
+# 구조 6
+```
+/tf-step2
+L infra
+L count
+    L *.tf           :basic/*.tf 모두 카피
+L ...
+```
 
 # Dynamic (반복)
 
