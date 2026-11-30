@@ -28,7 +28,7 @@ terraform -chdir=./tf-step2/infra init
 L infra
     L version.tf
     L provider.tf
-    L variable  : 변수 정의
+    L variable.tf : 변수 정의
     L terraform.tfvars, dev.tfvars  : 변수 정의
 L readme.md
 ```
