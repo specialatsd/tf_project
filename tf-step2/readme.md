@@ -235,6 +235,10 @@ L ...
     ```
     aws ec2 대시보드 확인 > 동일한 이름으로 인스턴스 생성되었음
     => 인스턴스 간 구분 x => 해결: 공용접두사 + 해시값
+        tags = {
+            # 리소스별 고유한 이름 부여
+            Name = "ai-cp2-06-ec2-${count.index+1}"
+        }
     ```
     terraform -chdir=./tf-step2/count destroy
     ```
