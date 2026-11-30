@@ -299,13 +299,13 @@ L ...
 - 작업 공간 관리
 ```
 # 목록 조회
-terraform -chdir=./tf-step2/infra workspace list
+terraform -chdir=./tf-step2/count workspace list
 ```
 ```
 * default : 기본으로 만들어지는 workspace
 
 # 없는 작업 공간을 선택 -> dev 선택
-terraform -chdir=./tf-step2/infra workspace select dev
+terraform -chdir=./tf-step2/count workspace select dev
 ---
 Workspace "dev" doesn't exist.
 
@@ -315,21 +315,21 @@ or include the "-or-create" flag with the "select" subcommand.
 ```
 # 생성 (기본, 개발, 테스트, 운영,... 상태 지정)
 ```
-terraform -chdir=./tf-step2/infra workspace new dev
+terraform -chdir=./tf-step2/count workspace new dev
 ```
 # 목록 확인
-terraform -chdir=./tf-step2/infra workspace list 
+terraform -chdir=./tf-step2/count workspace list 
 ---
-C:\Users\Dell5371\Desktop\workspace\tf_project>terraform -chdir=./tf-step2/infra workspace list      
+C:\Users\Dell5371\Desktop\workspace\tf_project>terraform -chdir=./tf-step2/count workspace list      
   default
 * dev
 ---
 # 추가 작업공간 생성
-terraform -chdir=./tf-step2/infra workspace new test
-terraform -chdir=./tf-step2/infra workspace new prod
-terraform -chdir=./tf-step2/infra workspace list
+terraform -chdir=./tf-step2/count workspace new test
+terraform -chdir=./tf-step2/count workspace new prod
+terraform -chdir=./tf-step2/count workspace list
 ---
-C:\Users\Dell5371\Desktop\workspace\tf_project>terraform -chdir=./tf-step2/infra workspace list
+C:\Users\Dell5371\Desktop\workspace\tf_project>terraform -chdir=./tf-step2/count workspace list
   default
   dev
 * prod
@@ -342,7 +342,14 @@ C:\Users\Dell5371\Desktop\workspace\tf_project>terraform -chdir=./tf-step2/infra
     - 동일 코드에서 상태에 따라 인스턴스 유형을 다르게 구성
     ```
     # main.tf, 맨 밑에 추가
-    
-    ```
 
+    ```
+- 실습
+    ```
+    # 워크스페이스 dev로 변경 -> state가 dev가 됨
+    terraform -chdir=./tf-step2/count workspace select dev
+
+    # plan을 통해 생성될 리소스 instance_type 확인 => t3.micro
+    terraform -chdir=./tf-step2/count plan
+    ```
 # state (리소스 상태 조회)
