@@ -267,7 +267,34 @@ L ...
     - main.tf 확인
 
 # lifecycle
-
+- 리소스의 생명주기를 어떻게 관리할 것인가, 인자
+- 주요 유형
+    - prevent_destroy : 삭제하지 않겠다!!
+        - EIP : 고정 IP
+        - RDS : 데이터베이스, 생성/삭제 오래 걸림, 데이터를 보관
+        - S3 Bucket : 객체 저장소, 데이터를 보관
+        - Route53 : 도메인
+        - 기타, 프로젝트상 영속 저장 처리가 필요한 것들
+        - 예시
+        ```
+        resource "aws_eip" "ai-cp2-06-eip" {
+            instance = aws_instance.ai-cp2-06-ec2.id
+            domain   = "vpc"
+            # EIP 삭제하지 않는다----
+            lifecycle {
+            prevent_destroy = true
+            }
+            # ---------------------
+        }
+        ```
+    - create_before_destroy : 생성 후 상제한다. 삭제전에 생성한다. (리소스 교체, 무중단 고려)
+        - 약간의 렉은 존재함(서비스 중단)
+        - 예시
+        ```
+        lifecycle {
+            create_before_destroy = true
+        }
+        ```
 # workspace (작업공간)
 
 # state (리소스 상태 조회)
