@@ -350,6 +350,45 @@ C:\Users\Dell5371\Desktop\workspace\tf_project>terraform -chdir=./tf-step2/count
     terraform -chdir=./tf-step2/count workspace select dev
 
     # plan을 통해 생성될 리소스 instance_type 확인 => t3.micro
+   
     terraform -chdir=./tf-step2/count plan
     ```
+    ---
+    resource "aws_instance" "web"
+         ```
+        + instance_type                        = "t3.micro"
+        ```
+        ```
+        + tags                                 = {
+          + Name = "web- dev"
+        ```
+    # 워크스페이스 변경 후 다시 진행
+    terraform -chdir=./tf-step2/count workspace select test
+    terraform -chdir=./tf-step2/count plan 
+    ---
+    instance_type                        = "t3.small"
+    ```
+    + tags                                 = {
+          + Name = "web- test"
+    ```
+- 워크스페이스 생성
+    - 테라폼 코드 1 유형
+    - state는 환경별로 분리
+    - ec2(리소스)는 환경별로 분리
+    - 리소스 삭제는 환경별로 삭제
+```
+/
+L terraform.tfstate.d
+    L dev
+        L terraform.tfstate : apply 후 생성
+    L prod
+        L terraform.tfstate : apply 후 생성
+    L test
+        L terraform.tfstate : apply 후 생성
+```
+
 # state (리소스 상태 조회)
+- apply 이후 생성된 인흐라 정보에 대한 조회
+```
+terraform -chdir=./tf-step2/count state list
+```
