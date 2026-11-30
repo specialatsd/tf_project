@@ -41,8 +41,8 @@ L readme.md
 
 - 의미
     - 재사용되는 값을 변수로 정의하여 일괄관리 활용
-        - 여러 tf 파일에 걸쳐서 사용 가능
-        - variable.tf 기본 작성
+    - 여러 tf 파일에 걸쳐서 사용 가능
+    - variable.tf 기본 작성
         -실행
         ```
         # 포멧 맞추기
@@ -93,3 +93,17 @@ L readme.md
             instance_count = 4      <- 지정한 tfvars의 값이 반영되었음
             ```
         ```
+        - 적용시 입력(사용자 인터렉션)
+            - 변수 선언하되, 기본값 부여 x
+            ```
+            terraform -chdir=./tf-step2/infra apply
+            ```
+            ```
+            variable "my_port" {
+            description = "입력 테스트용 포트"
+            type = number
+            }
+            ---
+            Enter a value: 8080
+
+            ```
