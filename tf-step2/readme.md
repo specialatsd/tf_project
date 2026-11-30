@@ -132,6 +132,34 @@ local_value = "인프라 자동화-dev-dev" <- 동적 구성
 ```
 
 # function 함수
+- 내장함수
+```
+https://developer.hashicorp.com/terraform/language/functions
+```
+    - 특별한 기능 지원을 위해서 내장하여 제공함
+- 테스트
+```
+terraform -chdir=./tf-step2/infra plan
+```
+
+```
+Changes to Outputs:
+  + upper          = "인프라 자동화-DEV-DEV" <- 대문자 처리됨
+```
+
+# 구조 4
+```
+/tf-step2
+L infra
+    L ...
+    L function.tf : 내장 함수 사용 예시
+L ...
+```
+- 작성 및 실행
+```
+# -auto-approve : yes 생략 (무조건 동의) -> 위험함
+terraform -chdir=./tf-step2/infra apply -auto-approve
+```
 
 # for_each (반복)
 
