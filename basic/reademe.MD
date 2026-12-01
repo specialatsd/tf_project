@@ -309,7 +309,7 @@ terraform apply
 ```
 - step5 : 테라폼 삭제
 ```
-terraform 
+terraform destroy
 ```
 
 # 목표 인프라 시스템
