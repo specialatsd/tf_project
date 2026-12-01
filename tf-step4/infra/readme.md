@@ -62,5 +62,13 @@ L infra
     L vpc.tf        : 네트워크 (vpc, subnet, igw, nat, routetable, routetable alloc..)
     L sg.tf         : 보안그룹 (ec2)
     L ec2.tf        : ec2     (ec2,ami,eip)
-    L outputs.tf
+    L outputs.tf    : (일단 주석처리하고 진행)
+```
+
+# 구동
+```
+terraform -chdir=./tf-step4/infra init
+terraform -chdir=./tf-step4/infra fmt
+terraform -chdir=./tf-step4/infra validate
+terraform -chdir=./tf-step4/infra plan
 ```
