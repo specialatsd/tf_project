@@ -180,10 +180,8 @@
 L version.tf
 L provider.tf
 L variable.tf
-L vpc.tf                : vpc 구성
-
-
-
+L vpc.tf              : vpc 구성
+L main.tf             : basic 브런치에서 복사해옴. 편집 후 사용, ec2, sg 자원배치
 L output.tf 
 ```
 
