@@ -27,10 +27,15 @@ resource "aws_subnet" "public" {
     map_public_ip_on_launch = true
 }
 
-# # 3. IGW 생성
-# resource "aws_internet_gateway" "public" {
-  
-# }
+# 3. IGW 생성
+resource "aws_internet_gateway" "public" {
+    # Name 태그
+    tags = {
+      Name = "ai-cp2-06-igw"
+    }
+    # vpc 설정
+    vpc_id = aws_vpc.ai-cp2-06-vpc.id
+}
 
 # # 4. 라우트테이블 생성
 # resource "aws_route_table" "public" {
