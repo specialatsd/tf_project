@@ -46,7 +46,7 @@ resource "aws_route_table" "public" {
     # vpc 설정
     vpc_id = aws_vpc.ai-cp2-06-vpc.id
     # 라우트 정보
-    route = {
+    route {
         cidr_block = "0.0.0.0/0"    # 모든 대역폭
         gateway_id = aws_internet_gateway.public.id # IGW 설정
     }
