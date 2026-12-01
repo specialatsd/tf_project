@@ -48,4 +48,17 @@ L VPC
         - SG (22,3306)
 - EC2
     - 반복
-        - 인스턴스 유형 상이 예측, 소속 서브넷, sg가 상이함 
+        - 인스턴스 유형 상이 예측, 소속 서브넷, sg가 상이함
+
+# 인프라 구성 파일
+```
+/
+L infra
+    L version.tf
+    L provider.tf
+    L variables.tf
+    L vpc.tf        : 네트워크 (vpc, subnet, igw, nat, routetable, routetable alloc..)
+    L sg.tf         : 보안그룹 (ec2)
+    L ec2.tf        : ec2     (ec2,ami,eip)
+    L outputs.tf
+```
