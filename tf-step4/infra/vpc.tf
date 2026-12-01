@@ -35,7 +35,7 @@ resource "aws_route_table" "public" {
   }
   vpc_id = aws_vpc.ai-cp2-06-vpc.id
   route {
-    cidr_block = "0.0.0.0/0"                   
+    cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.public.id
   }
 }
@@ -83,13 +83,13 @@ resource "aws_nat_gateway" "private" {
   ]
 }
 # 9. 라우트 테이블 (nat와 라우트 테이블 연결)
-resource "aws_route_table" "private" {      # 이름 변경
+resource "aws_route_table" "private" { # 이름 변경
   tags = {
-    Name = "ai-cp2-06-private-rt"           # 이름 변경
+    Name = "ai-cp2-06-private-rt" # 이름 변경
   }
   vpc_id = aws_vpc.ai-cp2-06-vpc.id
   route {
-    cidr_block = "0.0.0.0/0"                   
+    cidr_block = "0.0.0.0/0"
     gateway_id = aws_nat_gateway.private.id # nat로 교체
   }
 }
