@@ -18,6 +18,29 @@ resource "aws_lb" "public" {
 }
 # 2. LB가 주기적으로 대상 web EC2 상태를 체크하는 설정
 resource "aws_lb_target_group" "web" {
+    # 기본정보
+    name = "${local.project}-web-tg"
+    port =  80
+    protocol = "HTTP"
+    target_type = "inastance"
+    vpc_id = aws_vpc.main.id
+    # 주기적 점검 내용
+    health_check {
+      enabled   = true          # health_check 사용 여부
+      path      = "/health"     # 체크 하는 URL
+      protocol  = "HTTP"
+      matcher   = 200           # 정상 응답 코드값
+      interval  = 30            # 체크 간격 (초)
+      timeout   = 5             # 응답 대기 시간 (초)
+      healthy_threshold = 2     # 연속 몇번(2회) 성공해야 정상상태로 인지 -> 상태 변경
+      unhealthy_threshold = 2   # 연속 몇번(2회) 실패해야 비정상 상태로 인지 -> 상태 변경
+    }
+
+    # 태그
+    tags = {
+      Name = "${local.project}-web-TG"
+    }
+
     
 }
 # 3. 80요청 -> 전달, 리슨너 구성
@@ -46,7 +69,27 @@ resource "aws_lb" "internal" {
 }
 # 5. LB가 주기적으로 대상 was EC2 상태를 체크하는 설정
 resource "aws_lb_target_group" "was" {
-    
+    name = "${local.project}-was-tg"
+    port =  8000
+    protocol = "HTTP"
+    target_type = "inastance"
+    vpc_id = aws_vpc.main.id
+    # 주기적 점검 내용
+    health_check {
+      enabled   = true          # health_check 사용 여부
+      path      = "/health"     # 체크 하는 URL
+      protocol  = "HTTP"
+      matcher   = 200           # 정상 응답 코드값
+      interval  = 30            # 체크 간격 (초)
+      timeout   = 5             # 응답 대기 시간 (초)
+      healthy_threshold = 2     # 연속 몇번(2회) 성공해야 정상상태로 인지 -> 상태 변경
+      unhealthy_threshold = 2   # 연속 몇번(2회) 실패해야 비정상 상태로 인지 -> 상태 변경
+    }
+
+    # 태그
+    tags = {
+      Name = "${local.project}-web-TG"
+    }
 }
 # 6. 8000요청 -> 전달, 리슨너 구성
 resource "aws_lb_listener" "public_http" {
