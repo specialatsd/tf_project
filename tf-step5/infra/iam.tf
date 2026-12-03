@@ -9,7 +9,7 @@
 #   EC2의 정책
 data "aws_iam_policy_document" "ec2_assume" {
   statement {
-    actions = ["sts:assumeROle"]
+    actions = ["sts:assumeRole"]
     # ec2 조회
     principals {
       type        = "Service"
@@ -23,7 +23,8 @@ resource "aws_iam_role" "ec2_role" {
   # 역할명(고유해야함 -> 본인 번호 개입)
   name = "${local.project}-ec2-ssm-role"
   # json 형태로 제공
-  assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
+  # 26번 줄을 이렇게
+  assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
 }
 
 # 3. role에 정책을 연결 -> ssm 기능 추가

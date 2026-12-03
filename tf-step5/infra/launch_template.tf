@@ -16,7 +16,7 @@ resource "aws_launch_template" "web" {
   # 쉘스크립트를 읽어서 -> base64encode 처리 -> user_data 세팅 -> ec2 구성되면 -> 자동 실행 처리
   user_data = base64encode( templatefile("${path.module}/userdata-web.sh.tftpl", 
     # 테라폼에 의해 인프라가 구성될 때 internal_alb의 dns값을 알게 됨 -> 동적 배치하여 전달해야함
-    internal_alb_dns = aws_lb.internal.dn_name}) 
+    {internal_alb_dns = aws_lb.internal.dns_name}) 
 )
   # 태그
   tag_specifications {
