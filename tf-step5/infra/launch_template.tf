@@ -33,6 +33,6 @@ resource "aws_launch_template" "web" {
 #######################################################################
 # was ec2 -> ASG에 의해 초기구성/ec2 증가시 사용
 #######################################################################
-# resource "aws_launch_template" "web" {
+# resource "aws_launch_template" "was" {
   
 # }
