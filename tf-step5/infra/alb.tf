@@ -5,7 +5,7 @@
 # 1. LB 생성
 resource "aws_lb" "public" {
     load_balancer_type  = "application"
-    name                = "${local.project}-public-alb"
+    name                = "${local.project}-p-alb"
     internal            = false # 인터넷 경계, 인터넷 경계 트래픽
     # 보안그룹
     security_groups     = [ aws_security_group.public_alb.id ]
@@ -22,7 +22,7 @@ resource "aws_lb_target_group" "web" {
     name = "${local.project}-web-tg"
     port =  80
     protocol = "HTTP"
-    target_type = "inastance"
+    target_type = "instance"
     vpc_id = aws_vpc.main.id
     # 주기적 점검 내용
     health_check {
@@ -66,7 +66,7 @@ resource "aws_lb_listener" "public_http" {
 # 4. LB 생성
 resource "aws_lb" "internal" {
     load_balancer_type  = "application"
-    name                = "${local.project}-internal-alb"
+    name                = "${local.project}-i-alb"
     internal            = true # 인터넷 경계, 인터넷 경계 트래픽
     # 보안그룹
     security_groups     = [ aws_security_group.internal_alb.id ]
@@ -82,7 +82,7 @@ resource "aws_lb_target_group" "was" {
     name = "${local.project}-was-tg"
     port =  8000
     protocol = "HTTP"
-    target_type = "inastance"
+    target_type = "instance"
     vpc_id = aws_vpc.main.id
     # 주기적 점검 내용
     health_check {

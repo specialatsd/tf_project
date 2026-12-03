@@ -67,7 +67,7 @@ resource "aws_security_group" "internal_alb" {
     cidr_blocks = ["0.0.0.0/0"]
     # cidr_blocks = ["0.0.0.0/0"]
     # web 보안그룹 지정 -> 접근성 제한
-    security_groups = [ aws_security_group.internal_alb.id ]
+    security_groups = [ aws_security_group.web.id ]
   }
 
   egress {
@@ -87,14 +87,14 @@ resource "aws_security_group" "was" {
     Name = "${local.project}-was-SG"
   }
   ingress {
-    description = "apllication traffic from interal ALB"
+    description = "apllication traffic from internal ALB"
     protocol    = "tcp"
     from_port   = 8000
     to_port     = 8000
     cidr_blocks = ["0.0.0.0/0"]
     # cidr_blocks = ["0.0.0.0/0"]
     # web 보안그룹 지정 -> 접근성 제한
-    security_groups = [ aws_security_group.web.id ]
+    security_groups = [ aws_security_group.internal_alb.id ]
   }
 
   egress {
