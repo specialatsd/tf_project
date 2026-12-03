@@ -98,25 +98,39 @@ resource "aws_route_table_association" "public" {
 #   ]
 # }
 # 8. private route table - nat (x), was는 ok
-resource "aws_route_table" "app" {
-  for_each = local.azs
-  tags = {
-    Name = "${local.project}-private-rt-${upper(each.key)}"
-  }
-  vpc_id = aws_vpc.main.id
-  # az별로 라우트 테이블과 nat 연결
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.nat[each.key].id 
-  }
-}
+# resource "aws_route_table" "app" {
+#   for_each = local.azs
+#   tags = {
+#     Name = "${local.project}-private-rt-${upper(each.key)}"
+#   }
+#   vpc_id = aws_vpc.main.id
+#   # az별로 라우트 테이블과 nat 연결
+#   route {
+#     cidr_block = "0.0.0.0/0"
+#     gateway_id = aws_nat_gateway.(모름)[each.key].id
+#   }
+# }
 
-# 9. private route table association
-resource "aws_route_table_association" "app" {
-  for_each = aws_subnet.app
-  subnet_id      = each.value.id
-  route_table_id = aws_route_table.app[key.value].id
-}
+# # 9. private route table association
+# resource "aws_route_table_association" "app" {
+#   for_each       = aws_subnet.app
+#   subnet_id      = each.value.id
+#   route_table_id = aws_route_table.app[key.value].id
+# }
 
 # 10. private route table - rds/db
+#  RDS 인스턴스는 1개만 사용, 서브넷 2개 사용한다면
+#  a존의 was와 c 존의 was는 각각 rds에 접속 가능(쿼리 가능) 해야함
+resource "aws_route_table" "db" {
+  tags = {
+    Name = "${local.project}-db-rt"
+  }
+  vpc_id = aws_vpc.main.id
+}
+
 # 11. private route table association
+resource "aws_route_table_association" "db" {
+  for_each       = aws_subnet.db
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.db.id
+}
