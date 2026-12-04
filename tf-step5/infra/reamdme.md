@@ -112,14 +112,13 @@ L infra
   L [v]sg.tf               : 보안그룹, alb, web, interal alb, was, db
   L [v]alb.tf              : 로드밸런서 신규
   L [*]asg.tf              : 오토 스케일링 그룹 신규 -> 장애 발생시 대응 시나리오 반영 -> 조건 부여
-  L [*]launch_template.tf     : ec2 구성
+  L [v]launch_template.tf     : ec2 구성
   L [v]data.tf                : 데이터 조회 전용
   L [v]iam.tf                    : 권한, 역할, 정책, 프로필 등 구성 용도
   L [v]userdata-web.sh.tftpl     : web용 ec2에 인스턴스 생성 후 즉시 실행된 쉘스크립트(CI/CD 없어서 대체한 것임)
   L [*]userdata-web.sh.tftpl     : web용 ec2에 인스턴스 생성 후 즉시 실행된 쉘스크립트(CI/CD 없어서 대체한 것임)
-  L [*]rds.tf                    : mysql 생성
-  
-  L [*]outputs.tf       : 생성값, 변수 등 출력
+  L [v]rds.tf                    : mysql 생성
+  L [*]outputs.tf                : 생성값, 변수 등 출력
 
 ```
 

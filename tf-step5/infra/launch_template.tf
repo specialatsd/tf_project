@@ -17,12 +17,12 @@ resource "aws_launch_template" "web" {
   user_data = base64encode( templatefile("${path.module}/userdata-web.sh.tftpl", 
   {
     # rds 서비스를 통해서 동적으로 생성된 db의 정보 전달
-    db_host =
-    db_port =
-    db_name =
-    db_user =
+    db_host = aws_db_instance.mysql.address
+    db_port = aws_db_instance.mysql.port
+    db_name = var.db_name
+    db_user = var.db_username
   }
-  ))
+  
     # 테라폼에 의해 인프라가 구성될 때 internal_alb의 dns값을 알게 됨 -> 동적 배치하여 전달해야함
     {internal_alb_dns = aws_lb.internal.dns_name}) 
 )
