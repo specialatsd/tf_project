@@ -95,11 +95,11 @@ resource "aws_autoscaling_group" "was" {
   }
 
 }
-# 2. 증감 조건 -> CPU 측정 등 각각 생성
-resource "aws_autoscaling_policy" "web_cpu" {
+# # 2. 증감 조건 -> CPU 측정 등 각각 생성
+# resource "aws_autoscaling_policy" "web_cpu" {
 
-}
+# }
 
-resource "aws_autoscaling_policy" "wab_cpu" {
+# resource "aws_autoscaling_policy" "wab_cpu" {
 
-}
+# }

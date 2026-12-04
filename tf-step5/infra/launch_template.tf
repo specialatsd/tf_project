@@ -15,6 +15,14 @@ resource "aws_launch_template" "web" {
   # 서버 구성 후 초기 작업 -> 쉘스크립트를 구성 배치 (임의 편성, cicd가 없어서 배치)
   # 쉘스크립트를 읽어서 -> base64encode 처리 -> user_data 세팅 -> ec2 구성되면 -> 자동 실행 처리
   user_data = base64encode( templatefile("${path.module}/userdata-web.sh.tftpl", 
+  {
+    # rds 서비스를 통해서 동적으로 생성된 db의 정보 전달
+    db_host =
+    db_port =
+    db_name =
+    db_user =
+  }
+  ))
     # 테라폼에 의해 인프라가 구성될 때 internal_alb의 dns값을 알게 됨 -> 동적 배치하여 전달해야함
     {internal_alb_dns = aws_lb.internal.dns_name}) 
 )
@@ -53,8 +61,8 @@ resource "aws_launch_template" "was" {
   tag_specifications {
     resource_type = "instance"
     tags = merge(local.common_tags, {
-      Name = "${local.project}-WEB"
-      Tier = "web"
+      Name = "${local.project}-WAs"
+      Tier = "was"
     })
   }
   # 라이프사이클 -> 삭제전 생성 -> ec2 숫자 유지시 유용하게 활용
