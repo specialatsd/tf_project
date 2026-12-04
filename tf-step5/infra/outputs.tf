@@ -14,22 +14,22 @@ output "azs" {
 
 # 인프라 구성 후 출력값
 output "public_alb_url" {
-  value         = "http://${aws_lb.public.dns_name}"
-  description   = "브라우저 상 접속 주소"
+  value       = "http://${aws_lb.public.dns_name}"
+  description = "브라우저 상 접속 주소"
 }
 
 output "public_alb_dns" {
-  value         = aws_lb.public.dns_name
-  description   = "alb 주소"
+  value       = aws_lb.public.dns_name
+  description = "alb 주소"
 }
 
 output "rds_endpoint" {
-  value         = aws_db_instance.mysql.endpoint
-  description   = "db 엑세스 주소"
+  value       = aws_db_instance.mysql.endpoint
+  description = "db 엑세스 주소"
 }
 
 output "rds_secret_arn" {
   # try() 예외처리 함수, 오류 발생시 2번 인자 값으로 대체함
-  value         = try(aws_db_instance.mysql.master_user_secret[0].secret_arn, null)
-  description   = "aws secret manager에서 관리하는 db 비번 arn"
+  value       = try(aws_db_instance.mysql.master_user_secret[0].secret_arn, null)
+  description = "aws secret manager에서 관리하는 db 비번 arn"
 }

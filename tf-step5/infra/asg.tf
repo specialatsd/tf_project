@@ -43,14 +43,14 @@ resource "aws_autoscaling_group" "web" {
     # Map의 요소만큼 반복하라, merge()를 통해서 요소의 수가 3=>5로 증가
     # 일반 리소스에서 for_each 사용시 => 변수명은 each로 고정됨
     # dynamic에서 for_each 사용시 블록 이름은 기존 변수명으로 사용됨 => dynamic "tag"로 사용 => 변수명은 tag가 됨
-    for_each = merge( local.common_tags, {
+    for_each = merge(local.common_tags, {
       Name = "${local.project}-ASG-WEB"
       Tier = "web"
     })
     # 반복 생성한 블록의 내부 내용 기술
     content {
       # 현재 반복중인 Map key, value
-      key = tag.key
+      key   = tag.key
       value = tag.value
       # ASG가 생성하는 ec2에도 해당 태그를 적용할 지 결정 요소
       propagate_at_launch = true
@@ -61,14 +61,14 @@ resource "aws_autoscaling_group" "web" {
 
 
 resource "aws_autoscaling_group" "was" {
-  name = "${local.project}-was-asg"
-  min_size = 2
-  max_size = 4
+  name             = "${local.project}-was-asg"
+  min_size         = 2
+  max_size         = 4
   desired_capacity = var.was_desired_capacity
 
   vpc_zone_identifier       = [for subnet in aws_subnet.app : subnet.id]
   target_group_arns         = [aws_lb_target_group.was.arn]
-  health_check_type         = "ELB" 
+  health_check_type         = "ELB"
   health_check_grace_period = 240 # 설정값 (백엔드 실제 -> 로드 속도가 더 소요될 가능성이 큼, 보수적으로 더 크게 잡음)
 
   launch_template {
@@ -79,17 +79,17 @@ resource "aws_autoscaling_group" "was" {
   instance_refresh {
     strategy = "Rolling"
     preferences {
-      min_healthy_percentage = 50 
+      min_healthy_percentage = 50
     }
   }
   dynamic "tag" {
-    for_each = merge( local.common_tags, {
+    for_each = merge(local.common_tags, {
       Name = "${local.project}-ASG-WEB"
       Tier = "web"
     })
     content {
-      key = tag.key
-      value = tag.value
+      key                 = tag.key
+      value               = tag.value
       propagate_at_launch = true
     }
   }

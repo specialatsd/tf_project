@@ -14,18 +14,12 @@ resource "aws_launch_template" "web" {
   }
   # 서버 구성 후 초기 작업 -> 쉘스크립트를 구성 배치 (임의 편성, cicd가 없어서 배치)
   # 쉘스크립트를 읽어서 -> base64encode 처리 -> user_data 세팅 -> ec2 구성되면 -> 자동 실행 처리
-  user_data = base64encode( templatefile("${path.module}/userdata-web.sh.tftpl", 
-  {
-    # rds 서비스를 통해서 동적으로 생성된 db의 정보 전달
-    db_host = aws_db_instance.mysql.address
-    db_port = aws_db_instance.mysql.port
-    db_name = var.db_name
-    db_user = var.db_username
-  }
-  
-    # 테라폼에 의해 인프라가 구성될 때 internal_alb의 dns값을 알게 됨 -> 동적 배치하여 전달해야함
-    {internal_alb_dns = aws_lb.internal.dns_name}) 
-)
+  user_data = base64encode(templatefile("${path.module}/userdata-web.sh.tftpl",
+    {
+      # rds 서비스를 통해서 동적으로 생성된 db의 정보 전달
+      # 테라폼에 의해 인프라가 구성될 때 internal_alb의 dns값을 알게 됨 -> 동적 배치하여 전달해야함
+      internal_alb_dns = aws_lb.internal.dns_name
+  }))
   # 태그
   tag_specifications {
     resource_type = "instance"
@@ -47,21 +41,25 @@ resource "aws_launch_template" "web" {
 # was ec2 -> ASG에 의해 초기구성/ec2 증가시 사용
 #######################################################################
 resource "aws_launch_template" "was" {
-   name_prefix           = "${local.project}-was-"     
-  image_id               = data.aws_ami.amazon_linux.id 
-  instance_type          = var.instance_type            
-  vpc_security_group_ids = [aws_security_group.was.id]  
+  name_prefix            = "${local.project}-was-"
+  image_id               = data.aws_ami.amazon_linux.id
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [aws_security_group.was.id]
 
   iam_instance_profile {
     name = aws_iam_instance_profile.ec2_ssm.name
   }
-  user_data = base64encode( templatefile("${path.module}/userdata-web.sh.tftpl", 
-    {internal_alb_dns = aws_lb.internal.dns_name}) 
-)
+  user_data = base64encode(templatefile("${path.module}/userdata-was.sh.tftpl",
+    { db_host = aws_db_instance.mysql.address
+      db_port = aws_db_instance.mysql.port
+      db_name = var.db_name
+      db_user = var.db_username
+    })
+  )
   tag_specifications {
     resource_type = "instance"
     tags = merge(local.common_tags, {
-      Name = "${local.project}-WAs"
+      Name = "${local.project}-WAS"
       Tier = "was"
     })
   }
