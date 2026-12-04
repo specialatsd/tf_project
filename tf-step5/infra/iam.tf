@@ -9,7 +9,7 @@
 #   EC2의 정책
 data "aws_iam_policy_document" "ec2_assume" {
   statement {
-    actions = ["sts:assumeRole"]
+    actions = ["sts:AssumeRole"]
     # ec2 조회
     principals {
       type        = "Service"

@@ -107,7 +107,7 @@ resource "aws_autoscaling_policy" "web_cpu" {
     # 평가기준
     predefined_metric_specification {
       # AWS ASG가 판단하는 지표 => CPU 사용량의 평균값
-      predefined_metric_type = "ASGAverageCPUUtilizetion"
+      predefined_metric_type = "ASGAverageCPUUtilization"
     }
     # EC2가 2대 => 각각 사용량이 60%, 45% => 평균 => 50% 초과 => 경보, 로그 검토 => 증가시킴(빠르게)
     # EC2가 4대 => 각각 사용량이 20% => 평균 => 50% 이하 => 경보, 로그 검토 => 감소시킴(보수적)
@@ -126,7 +126,7 @@ resource "aws_autoscaling_policy" "was_cpu" {
     # 평가기준
     predefined_metric_specification {
       # AWS ASG가 판단하는 지표 => CPU 사용량의 평균값
-      predefined_metric_type = "ASGAverageCPUUtilizetion"
+      predefined_metric_type = "ASGAverageCPUUtilization"
     }
     # EC2가 2대 => 각각 사용량이 60%, 45% => 평균 => 50% 초과 => 경보, 로그 검토 => 증가시킴(빠르게)
     # EC2가 4대 => 각각 사용량이 20% => 평균 => 50% 이하 => 경보, 로그 검토 => 감소시킴(보수적)
