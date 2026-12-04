@@ -19,7 +19,7 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "public" {
   # 반복 세팅 -> cidr블럭 n개씩 준비 -> multi az, tag 순서대로 세팅되게 구성
   for_each             = local.public_subnets
-  availability_zone_id = local.azs[each.key]
+  availability_zone = local.azs[each.key]
   tags = {
     Name = "${local.project}-public-${upper(each.key)}"
   }
@@ -31,7 +31,7 @@ resource "aws_subnet" "public" {
 ## 2-2. private application subnet  - web, internal alb, was
 resource "aws_subnet" "app" {
   for_each             = local.app_subnets
-  availability_zone_id = local.azs[each.key]
+  availability_zone = local.azs[each.key]
   tags = {
     Name = "${local.project}-app-${upper(each.key)}"
   }
@@ -43,7 +43,7 @@ resource "aws_subnet" "app" {
 ## 2-3. private db/rds subnet       - rds/db
 resource "aws_subnet" "db" {
   for_each             = local.db_subnets
-  availability_zone_id = local.azs[each.key]
+  availability_zone = local.azs[each.key]
   tags = {
     Name = "${local.project}-db-${upper(each.key)}"
   }
