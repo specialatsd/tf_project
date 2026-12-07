@@ -2,7 +2,7 @@
 # 공통 환경 변수
 # ───────────────────────────
 
-variable "region" {
+variable "aws_region" {
   default     = "ap-northeast-2"
   description = "AWS내 구성된 인프라의 리전"
   type        = string
