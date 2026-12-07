@@ -44,11 +44,11 @@ locals {
 # EKS Cluster 관련 추가 정책 등
 locals {
   eks_cluster_policies = {
-    cluster = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
-    compute = "arn:aws:iam::aws:policy/AmazonEKSComputePolicy"
-    block_storage = "arn:aws:iam::aws:policy/AmazonEKSBlockStoragePolicyV2"
+    cluster        = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+    compute        = "arn:aws:iam::aws:policy/AmazonEKSComputePolicy"
+    block_storage  = "arn:aws:iam::aws:policy/AmazonEKSBlockStoragePolicyV2"
     load_balancing = "arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy"
-    networking = "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy"
+    networking     = "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy"
   }
 }
 
@@ -57,6 +57,6 @@ locals {
   eks_auto_mode_policies = {
     woker = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodeMinimalPolicy"
     ecr   = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
-  
+
   }
 }
