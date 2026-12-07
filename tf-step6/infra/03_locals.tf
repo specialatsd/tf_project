@@ -34,11 +34,10 @@ locals {
         cidr        = var.db_subnets_cidrs[index]
         }
     }
-    project = "${var.my_id}-IaC-3tier-V1"
-    common_tags = {
-      Project     = local.project
-      Environment = var.environment
-      ManageBy    = "Terraform"
-    }
+  common_tags = {
+    Project     = var.project_name
+    Environment = var.environment
+    ManageBy    = "Terraform"
+  }
 }
 
