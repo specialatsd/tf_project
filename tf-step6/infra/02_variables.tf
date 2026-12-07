@@ -30,25 +30,25 @@ variable "vpc_cidr" {
 }
 
 variable "availability_zones" {
-  default     = ["${var.aws_region}a","${var.aws_region}c"]
+  default     = ["ap-northeast-2a", "ap-northeast-2c"]
   description = "Multi AZ 구성에 사용할 가용 영역 2개"
   type        = list(string)
 }
 
 variable "public_subnets_cidrs" {
-  default     = ["10.0.1.0/24","10.0.2.0/24"]
+  default     = ["10.0.1.0/24", "10.0.2.0/24"]
   description = "public subnet CIDR 목록"
   type        = list(string)
 }
 
 variable "app_subnets_cidrs" {
-  default     = ["10.0.11.0/24","10.0.12.0/24"]
+  default     = ["10.0.11.0/24", "10.0.12.0/24"]
   description = "pod용 private subnet CIDR 목록"
   type        = list(string)
 }
 
 variable "db_subnets_cidrs" {
-  default     = ["10.0.21.0/24","10.0.22.0/24"]
+  default     = ["10.0.21.0/24", "10.0.22.0/24"]
   description = "rds전용 private subnet CIDR 목록"
   type        = list(string)
 }

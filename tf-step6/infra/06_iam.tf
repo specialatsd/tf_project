@@ -1,0 +1,57 @@
+# ───────────────────────────
+# EKS Cluster Role 생성
+# Auto Mode에서 컴퓨팅, 네트워킹, LB, 스토리지 처리 등등 관리하는 권한 부여
+# 해당 권한을 가진 Role을 리소스에 부여 함으로써 서버 사용에 불편함이 없이 이용하도록 작성
+# ───────────────────────────
+
+# EKS Cluster
+# 1. aws_iam_policy_document 정책 조회(data)
+data "aws_iam_policy_document" "eks_cluster" {
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+        "sts:AssumeRole"
+        "sts:TagSession"
+        ]
+    # eks 서비스에서만 해당 역할을 사용하도록 허가
+    principals {
+      type        = "Service"
+      identifiers = ["eks.amazonaws.com"] => 서비스명.amazon.com
+    }
+  }
+}
+# 2. aws_iam_role 역할 생성(resource)
+resource "aws_iam_role" "eks_cluster" {
+  
+}
+# 3. aws_iam_role_policy_attachment 추가정책 role 연결(resource)
+resource "aws_iam_role_policy_attachment" "eks_cluster" {
+  
+}
+
+# EKS Auto Mode
+# 자동으로 생성되는 ec2(node 포지션)가 EKS참여, ECR Pull 할 때 문제 없도록 권한 부여
+# 1. aws_iam_policy_document 정책 조회(data)
+data "aws_iam_policy_document" "eks_auto_mode" {
+  statement {
+    effect = "Allow" # 허가
+    actions = [
+        "sts:AssumeRole"
+        "sts:TagSession"
+        ]
+    # eks 서비스에서만 해당 역할을 사용하도록 허가
+    principals {
+      type        = "Service"
+      identifiers = ["ec2.amazonaws.com"] => 서비스명.amazon.com
+    }
+  }
+}
+# 2. aws_iam_role 역할 생성(resource)
+resource "aws_iam_role" "eks_auto_mode" {
+  
+}
+
+# 3. aws_iam_role_policy_attachment 추가정책 role 연결(resource)
+resource "aws_iam_role_policy_attachment" "eks_auto_mode" {
+  
+}

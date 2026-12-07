@@ -3,37 +3,37 @@
 # ───────────────────────────
 locals {
   # 쿠버네티스 > 데이터 플레인 > 클러스터명
-  cluster_name      = "${var.project_name}-${var.environment}-ct"
+  cluster_name = "${var.project_name}-${var.environment}-ct"
   # 멀티 AZ (가용영역)
-  az_keys           = ["a", "c"]
+  az_keys = ["a", "c"]
   # 퍼블릭 subnet의 az의 cidr 블럭 구성 (반복)
-  public_subnets    = {
+  public_subnets = {
     for index, key in local.az_keys : key => {
-        az          = var.availability_zones[index]
-        cidr        = var.public_subnets_cidrs[index]
+      az   = var.availability_zones[index]
+      cidr = var.public_subnets_cidrs[index]
     }
   }
   # 출력값
-#   public_subnets = {
-#     a = {
-#         az = "ap-northeast-2a"
-#         cidr = "10.0.1.0/24"
-#     }
-#   }
-# app 서브넷
-    app_subnets = {
-        for index, key in local.az_keys : key => {
-        az          = var.availability_zones[index]
-        cidr        = var.app_subnets_cidrs[index]
-        }
+  #   public_subnets = {
+  #     a = {
+  #         az = "ap-northeast-2a"
+  #         cidr = "10.0.1.0/24"
+  #     }
+  #   }
+  # app 서브넷
+  app_subnets = {
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zones[index]
+      cidr = var.app_subnets_cidrs[index]
     }
-# db 서브넷
-    db_subnets = {
-        for index, key in local.az_keys : key => {
-        az          = var.availability_zones[index]
-        cidr        = var.db_subnets_cidrs[index]
-        }
+  }
+  # db 서브넷
+  db_subnets = {
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zones[index]
+      cidr = var.db_subnets_cidrs[index]
     }
+  }
   common_tags = {
     Project     = var.project_name
     Environment = var.environment
