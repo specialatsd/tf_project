@@ -17,7 +17,7 @@ resource "aws_security_group" "rds" {
     # cidr_blocks = ["0.0.0.0/0"]
     # was 보안그룹 지정 -> 접근성 제한
     # EKS에서 자동으로 생성한 보안그룹 지정
-    security_groups = [ aws_eks_cluster.main.vpc_config[0].cluster_security_group_id ]
+    security_groups = [aws_eks_cluster.main.vpc_config[0].cluster_security_group_id]
   }
 
   egress {

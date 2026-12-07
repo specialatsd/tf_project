@@ -2,7 +2,7 @@
 # 멀티 AZ 기반 RDS 구성
 # ───────────────────────────
 resource "aws_db_subnet_group" "mysql" {
-  name       = lower("${local.cluster_name}-db-subnet-group")
+  name = lower("${local.cluster_name}-db-subnet-group")
   # subnet_ids = [for subnet in aws_subnet.db : subnet.id]
   # 동일 결과값
   subnet_ids = values(aws_subnet.db)[*].id
@@ -16,7 +16,7 @@ resource "aws_db_instance" "mysql" {
   # 다른 인스턴스와 구분값
   identifier = lower("${local.cluster_name}-mysql")
   # 엔진
-  engine = "mysql"
+  engine         = "mysql"
   engine_version = "8.0"
   # 인스턴스 유형
   instance_class = var.db_instance_class
