@@ -170,3 +170,15 @@ L scripts
 2. 테라폼을 이용하여서 인프라 구성
 3. 쿠버네티스  관련  app.yaml.tpl 작성
 ```
+
+# 추가되는 권한
+```
+AmazonEKSClusterPolicy
+AmazonEKSComputePolicy
+AmazonEKSBlockStoragePolicyV2
+AmazonEKSLoadBalancingPolicy
+AmazonEKSNetworkingPolicy
+
+AmazonEKSWorkerNodeMinimalPolicy
+AmazonEC2ContainerRegistryPullOnly
+```
