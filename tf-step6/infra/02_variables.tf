@@ -74,3 +74,25 @@ variable "additional_admin_role_arn" {
   description = "EKS에 추가 관리자 IAN ROLE ARN 목록"
   type        = set(string)
 }
+
+# ──────────────────────────────
+# RDS
+# ──────────────────────────────
+
+variable "db_instance_class" {
+  default     = "db.t3.micro"
+  description = "DB 인스턴스 클래스 값"
+  type        = string
+}
+
+variable "db_name" {
+  default     = "appdb"
+  description = "초기 생성될 데이터 베이스 이름"
+  type        = string
+}
+
+variable "db_username" {
+  default     = "admin"
+  description = "RDS 관리자명"
+  type        = string
+}

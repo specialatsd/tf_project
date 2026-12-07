@@ -1,5 +1,5 @@
 # ───────────────────────────
-# 공통 환경 변수
+# RDS 보안그룹
 # ───────────────────────────
 
 resource "aws_security_group" "rds" {
@@ -26,3 +26,4 @@ resource "aws_security_group" "rds" {
     to_port     = 0
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
