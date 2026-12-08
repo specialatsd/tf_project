@@ -121,8 +121,8 @@ kubectl rollout status deployment/metrics-server -n kube-system --timeout=15m
 # # 2. 애플리케이션 이미지를 ECR에 빌드·Push
 
 # WEB Repository URL에서 Repository 이름을 제거하고 ECR Registry 주소만 추출
-# WEB_REPO="123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-06-web"
-# ECR_REGISTRY="123456789012.dkr.ecr.ap-northeast-2.amazonaws.com" <- 이렇게 처리
+# WEB_REPO="123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/ai-cp2-06-web"
+# ECR_REGISTRY="123456789012.dkr.ecr.ap-southeast-1.amazonaws.com" <- 이렇게 처리
 # ${변수%%패턴} => ${WEB_REPO%%/*} => /부터 뒤에 있는 모든 내용을 제거
 ECR_REGISTRY="${WEB_REPO%%/*}"
 

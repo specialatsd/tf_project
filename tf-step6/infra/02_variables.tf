@@ -3,7 +3,7 @@
 # ───────────────────────────
 
 variable "aws_region" {
-  default     = "ap-northeast-2"
+  default     = "ap-southeast-1"
   description = "AWS내 구성된 인프라의 리전"
   type        = string
 }
@@ -30,7 +30,7 @@ variable "vpc_cidr" {
 }
 
 variable "availability_zones" {
-  default     = ["ap-northeast-2a", "ap-northeast-2c"]
+  default     = ["ap-southeast-1a", "ap-southeast-1c"]
   description = "Multi AZ 구성에 사용할 가용 영역 2개"
   type        = list(string)
 }

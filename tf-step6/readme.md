@@ -222,3 +222,35 @@ output "kubeconfig_command" {
   value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${aws_eks_cluster.main.name}"
 }
 ```
+
+# 실행
+- docker desktop 가동
+- 스크립트 실행
+```
+# 윈도우(ps)
+./tf-step6/apply-all-v2_test.bat
+# 맥
+./tf-step6/apply-all-v2_test.sh
+```
+
+- 생성완료 후
+```
+# 사이트 주소 확인 -> ALB 주소 획득
+kubectl get ingress -n ai-cp2-06
+```
+address 파트 값 획득
+
+# 브라우저
+http://<address 파트 값> 접속
+https://0673C03864D6310EDC73DCA0CCF89149.gr7.ap-northeast-2.eks.amazonaws.com
+```
+
+- 대시보드 확인 (리소스 생성된 결과물)
+
+- 해제
+```
+# 윈도우(ps)
+./tf-step6/destroy-all-v2.bat
+# 맥
+./tf-step6/destroy-all-v2.sh
+```
