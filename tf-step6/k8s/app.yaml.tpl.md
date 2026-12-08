@@ -35,7 +35,7 @@ spec:
     name: alb                                   # 참조 대상 이름
 
 # ─────────────────────────────────────────────
-# Ingress : 외부 요청 전달 규칙 
+# Ingress : 외부 요청 전달 규칙, 외부 요청에 대한 라우팅 처리
 # 트래픽흐름 : (인터넷 <-> ALB <-> Ingress <-> Web Service <-> WeB Pod(container)'s <-> Was Service <-> Was Pod(container)'s <-> rds)
 # 외부에서 들어온 요청을 public alb를 통해 Web Service에게 전달
 # ─────────────────────────────────────────────
@@ -62,38 +62,42 @@ spec:
 # web Service : Pod 접근 및 연결
 # ─────────────────────────────────────────────
 apiVersion: v1
-kind: Service
+kind: Service                                   # 리소스 종류, pod들의 대변인, 앞단에서 처리
 metadata:
-  name: web-service
-  namespace: ${APP_NAMESPACE}
+  name: web-service                             # 리소스명 정의
+  namespace: ${APP_NAMESPACE}                   # 소속 네임스페이스(이름공간) 지정
 spec:
-  selector:
-    app: web
-  ports:
-    - name: http
-      port: 80
-      targetPort: http
-  type: ClusterIP
+  selector:                                     # 라벨 기준으로 다음 대상 리소스 선택
+    app: web                                    # 다음 어플리케이션 식별 라벨 web 지정
+  ports:                                        # 서비스 포트, 프로토콜 등 목록 지정
+    - name: http                                # 포트의 논리적인 이름 부여
+      port: 80                                  # 포트
+      targetPort: http                          # 대상 pod의 대상 컨테이너의 처리 프로토콜 포트 -> http
+  type: ClusterIP                               # 사전에 정의된 명칭 : cluster 내부 전용 서비스 유형
+                                                # [v]ClusterIP       : cluster 내부 전용 (내부 통신용)
+                                                # NodePort        : cluster 외부 접근 가능
+                                                # LoadBalancer    : 로드밸런서 역할, 외부/내부 네트워크 접근
+                                                # EsternalName    : 외부 전용
 
 # ─────────────────────────────────────────────
 # web Deployment : web Pod 생성, 복구, 배포,..관리 
 # ─────────────────────────────────────────────
 apiVersion: apps/v1
-kind: Deployment
+kind: Deployment                                # 리소스 유형 (Pod 생성, 복구, 배포,..관리)             
 metadata:
-  name: web
-  namespace: ${APP_NAMESPACE}
+  name: web                                     # 리소스명 web, pod 관리
+  namespace: ${APP_NAMESPACE}                   # 리소스가 속할 네임스페이스
 spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: web
-  template:
-    metadata:
-      labels:
-        app: web
-        tier: frontend
-    spec:
+  replicas: 2                                   # Deployment가 초기 구성할 목표 pod 개수
+  selector:                                     # 대상들 중에 서칭
+    matchLabels:                                # 라벨이 일치해야 한다
+      app: web                                  # 라벨명은 web
+  template:                                     # Deployment가 실행할 pod의 설계도 
+    metadata:                                   # pod의 메타데이터
+      labels:                                   # 라벨
+        app: web                                # 어플리케이션 라벨 web -> 용도 식별용
+        tier: frontend                          # 티어 라벨 frontend -> 계층 식별용
+    spec:                                       # pod 스펙 (컨테이너, 스케줄링) 설정
       topologySpreadConstraints:
         - maxSkew: 1
           minDomains: 2
@@ -102,13 +106,13 @@ spec:
           labelSelector:
             matchLabels:
               app: web
-      containers:
-        - name: web
-          image: ${WEB_IMAGE}
-          imagePullPolicy: Always
-          ports:
-            - name: http
-              containerPort: 80
+      containers:                               # 컨테이너 구성
+        - name: web                             # Pod 내부에 생성되는 컨테이너의 이름
+          image: ${WEB_IMAGE}                   # 컨테이너를 생성 => 이미지가 필요 => 주소 (bat에서 완성)
+          imagePullPolicy: Always               # 컨테이너가 시작하면 레지스트리(ecr)에서 이미지 참조를 확인
+          ports:                                # 컨테이너 내부 nginx 구동 => 특정 프로토콜 + 포트 오픈
+            - name: http                        # 프로토콜 
+              containerPort: 80                 # 포트
           resources:
             requests:
               cpu: 50m
