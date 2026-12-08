@@ -98,14 +98,14 @@ spec:
         app: web                                # 어플리케이션 라벨 web -> 용도 식별용
         tier: frontend                          # 티어 라벨 frontend -> 계층 식별용
     spec:                                       # pod 스펙 (컨테이너, 스케줄링) 설정
-      topologySpreadConstraints:
-        - maxSkew: 1
-          minDomains: 2
-          topologyKey: topology.kubernetes.io/zone
-          whenUnsatisfiable: DoNotSchedule
-          labelSelector:
+      topologySpreadConstraints:                # 가용 영역에서 분산에 대한 스케줄링 조건
+        - maxSkew: 1                            # 분산 계산을 할 때 최대 적격 수, 편차의 최대수
+          minDomains: 2                         # 분산 계산을 할 때 최소 적격(가용 가능한) pod 수 (도메인 수)
+          topologyKey: topology.kubernetes.io/zone # 노드를 AZ를 분산 기준으로 사용
+          whenUnsatisfiable: DoNotSchedule      # 분산 조건을 만족 못하면 신규 pod로 배치 보류
+          labelSelector:                        # 대상 pod를 찾기 위해 라벨을 이용하여 특정
             matchLabels:
-              app: web
+              app: web                          # web은 pod만 대상
       containers:                               # 컨테이너 구성
         - name: web                             # Pod 내부에 생성되는 컨테이너의 이름
           image: ${WEB_IMAGE}                   # 컨테이너를 생성 => 이미지가 필요 => 주소 (bat에서 완성)
@@ -113,29 +113,29 @@ spec:
           ports:                                # 컨테이너 내부 nginx 구동 => 특정 프로토콜 + 포트 오픈
             - name: http                        # 프로토콜 
               containerPort: 80                 # 포트
-          resources:
-            requests:
-              cpu: 50m
-              memory: 64Mi
-            limits:
-              cpu: 300m
-              memory: 256Mi
-          readinessProbe:
-            httpGet:
-              path: /health
+          resources:                            # 컨테이너 어느 정도 cpu, 메모리를 필요로 하는가 설정
+            requests:                           # 요구
+              cpu: 50m                          # CPU 0.05 vCpu (t3.micro -> 1vCpu(1000m)의 5%)
+              memory: 64Mi                      # 메모리 64Mi  => 67.11MB
+            limits:                             # 최대 상한선 -> 컨테이너가 사용가능한 최대치
+              cpu: 300m                         # CPU 0.3 vCpu
+              memory: 256Mi                     # 메모리 256Mi
+          readinessProbe:                       # 요청을 받을 준비가 되었는가 검사
+            httpGet:                
+              path: /health                     # 사전에 규정한 url
               port: http
-            initialDelaySeconds: 3
-            periodSeconds: 10
-            timeoutSeconds: 3
-            failureThreshold: 3
-          livenessProbe:
+            initialDelaySeconds: 3              # 컨테이너 시작 후 첫 검사할 때까지 대기 시간(3초)
+            periodSeconds: 10                   # 검사 간격(10초)
+            timeoutSeconds: 3                   # 응답 제한 시간 3초
+            failureThreshold: 3                 # 실패시 재시작 시간 3초 후
+          livenessProbe:                        # 컨테이너가 정상 동작하는 지 검사하여 실패시 재시작 처리
             httpGet:
-              path: /health
+              path: /health                     # 사전에 규정한 url
               port: http
-            initialDelaySeconds: 10
-            periodSeconds: 20
-            timeoutSeconds: 3
-            failureThreshold: 3
+            initialDelaySeconds: 10             # 컨테이너 시작 후 첫 검사할 때까지 대기 시간(10초)
+            periodSeconds: 20                   # 검사 간격(20초)
+            timeoutSeconds: 3                   # 응답 제한 시간 3초
+            failureThreshold: 3                 # 실패시 재시작 시간 3초 후
 
 # ─────────────────────────────────────────────
 # web PodDisruptionBudget : 자발적 중단 시 가용성 보호
