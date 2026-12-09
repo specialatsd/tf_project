@@ -2,3 +2,5 @@
 *.tfstate
 *.tfstate.*
 *.pem
+devops_tf_k8s_ci/
+devops_tf_k8s_cd/
